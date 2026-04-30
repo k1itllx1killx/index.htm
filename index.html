@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta</title>
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Georgia, serif;
+  overflow:hidden;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+}
+
+/* fondo corazones */
+body::before{
+  content:"❤️ 💖 💘 💝 💗 💓";
+  position:absolute;
+  font-size:40px;
+  opacity:0.1;
+  animation:mover 20s linear infinite;
+  white-space:nowrap;
+}
+
+@keyframes mover{
+  0%{ transform:translateX(-100%);}
+  100%{ transform:translateX(100%);}
+}
+
+/* carta */
+.carta{
+  width:320px;
+  height:200px;
+  background:linear-gradient(145deg,#fff,#ddd);
+  position:relative;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#444;
+  font-weight:bold;
+  border-radius:10px;
+  box-shadow:0 0 30px rgba(0,0,0,0.5);
+  transition:1s;
+}
+
+.carta::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ccc;
+  clip-path: polygon(0 0, 50% 50%, 100% 0);
+  pointer-events:none;
+}
+
+/* hoja */
+.hoja{
+  position:absolute;
+  width:280px;
+  height:180px;
+  background:#f5e6c8;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+  padding:15px;
+  color:#3b2f2f;
+  border-radius:5px;
+  overflow:auto;
+}
+
+/* quemado */
+.hoja::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background:radial-gradient(circle, transparent 60%, rgba(0,0,0,0.7));
+  border-radius:5px;
+}
+
+/* texto */
+#texto{
+  position:relative;
+  z-index:2;
+  font-size:13px;
+  line-height:1.4;
+}
+
+/* animaciones */
+.oculta{
+  opacity:0;
+  transform:scale(0.5) rotate(-10deg);
+}
+
+.mostrarHoja{
+  opacity:1;
+  transform:translateY(0);
+}
+
+</style>
+</head>
+<body>
+
+<div class="carta" onclick="abrir()" id="carta">
+  Toca para abrir 💌
+</div>
+
+<div class="hoja" id="hoja">
+  <div id="texto"></div>
+</div>
+
+<script>
+const mensaje = `7 meses ya juntitos… la verdad nunca esperé estar tanto tiempo contigo ni mucho menos con una persona. Pensé que nunca iba a durar, pero contigo todo es muy diferente.
+
+He amado con locura, he perdonado cosas que nunca pensé perdonar, todo por amor… por las esperanzas de tener un futuro contigo. Y no me arrepiento de hacerlo, aunque a veces me hagan daño esos recuerdos… es normal, siguen ahí, pero te perdoné porque amo cómo eres cuando amas ❤️
+
+Me encanta tener esa exclusividad, me siento muy afortunado aunque no te lo diga todos los días. Eres la mujer más bella del planeta y de mi vida.
+
+Ojalá nunca te dejes llevar por tonterías o por alguien más… recuerda que tenemos muchos años juntos por delante y millones de experiencias que vivir. Sé que seremos muy felices, aunque haya días malos… porque siempre hay que seguir juntos.
+
+Espero que estés muy cómoda conmigo, porque yo contigo lo estoy muchísimo. Te amo con toda mi vida.
+
+Sueño con ese futuro contigo… una casita, nuestros hijos, mucha comida y energía bonita en casa. No quiero perder eso nunca.
+
+Eres la mejor persona que he conocido y conoceré. Nadie jamás hará lo que tú hiciste por verme feliz.
+
+Y recuerda… a cualquier hora, cualquier día, cuéntame todo. Siempre me va a encantar escucharte.
+
+Te amo muchísimo ❤️`;
+
+function escribirTexto(texto, elemento, velocidad = 15){
+  let i = 0;
+  function escribir(){
+    if(i < texto.length){
+      elemento.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escribir, velocidad);
+    }
+  }
+  escribir();
+}
+
+function abrir(){
+  const carta = document.getElementById("carta");
+  const hoja = document.getElementById("hoja");
+  const texto = document.getElementById("texto");
+
+  carta.classList.add("oculta");
+
+  setTimeout(()=>{
+    hoja.classList.add("mostrarHoja");
+  },800);
+
+  setTimeout(()=>{
+    escribirTexto(mensaje, texto);
+  },1200);
+}
+</script>
+
+</body>
+</html>
